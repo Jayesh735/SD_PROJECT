@@ -1,0 +1,118 @@
+.bookings-page { padding-top: 48px; padding-bottom: 80px; }
+
+.bookings-header { margin-bottom: 20px; }
+
+.empty-state {
+  text-align: center;
+  padding: 80px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-icon { font-size: 3.5rem; }
+
+.empty-state h3 {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 320px;
+}
+
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+}
+
+.booking-ticket {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+.ticket-accent {
+  width: 4px;
+  flex-shrink: 0;
+}
+
+.ticket-body { flex: 1; padding: 24px 28px; }
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ticket-movie {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.ticket-theatre {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Ticket perforation effect */
+.ticket-divider {
+  display: flex;
+  align-items: center;
+  margin: 0 -28px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.notch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-void);
+  flex-shrink: 0;
+}
+
+.notch-l { margin-left: -8px; }
+.notch-r { margin-right: -8px; }
+
+.dashed-line {
+  flex: 1;
+  height: 1px;
+  border-top: 2px dashed rgba(255,255,255,0.07);
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.ticket-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-key {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.detail-val {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}

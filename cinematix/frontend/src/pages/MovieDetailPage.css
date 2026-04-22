@@ -1,0 +1,211 @@
+.movie-detail { padding-bottom: 80px; }
+
+.detail-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.detail-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  filter: blur(20px) saturate(0.5);
+  transform: scale(1.05);
+  opacity: 0.3;
+}
+
+.detail-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8,12,16,0.3) 0%, var(--bg-void) 100%);
+}
+
+.detail-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 48px;
+  align-items: flex-end;
+  padding-top: 60px;
+  padding-bottom: 48px;
+}
+
+.detail-poster-wrap {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+.detail-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.detail-info { flex: 1; }
+
+.detail-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.detail-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.detail-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.detail-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+
+.upcoming-note {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  background: rgba(245,200,66,0.1);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-sm);
+  color: var(--gold);
+  font-size: 0.88rem;
+}
+
+/* Shows */
+.shows-section { margin-top: 48px; }
+
+.date-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.date-strip::-webkit-scrollbar { display: none; }
+
+.date-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1.5px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 72px;
+  flex-shrink: 0;
+}
+
+.date-btn:hover {
+  border-color: var(--teal-dark);
+  background: var(--bg-elevated);
+}
+
+.date-btn.active {
+  background: var(--teal-glow);
+  border-color: var(--teal-bright);
+}
+
+.date-day  { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.date-num  { font-family: var(--font-display); font-size: 1.6rem; color: var(--text-primary); line-height: 1; }
+.date-month{ font-size: 0.72rem; color: var(--text-muted); }
+
+.date-btn.active .date-day,
+.date-btn.active .date-month { color: var(--teal-bright); }
+.date-btn.active .date-num   { color: var(--teal-bright); }
+
+.no-shows {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  font-size: 1.1rem;
+}
+
+.theatre-list { display: flex; flex-direction: column; gap: 16px; }
+
+.theatre-card { padding: 24px; }
+
+.theatre-header { margin-bottom: 20px; }
+
+.theatre-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.theatre-address {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.show-timings { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.timing-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1.5px solid rgba(255,255,255,0.07);
+  cursor: pointer;
+  transition: var(--transition);
+  flex-direction: column;
+  min-width: 90px;
+}
+
+.timing-btn:not(.disabled):hover {
+  border-color: var(--teal-bright);
+  background: var(--teal-glow);
+  transform: translateY(-2px);
+}
+
+.timing-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.timing-btn.almost-full {
+  border-color: rgba(239,68,68,0.3);
+}
+
+.timing-time {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.full-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #ef4444;
+  letter-spacing: 0.08em;
+}

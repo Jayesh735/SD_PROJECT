@@ -1,0 +1,2 @@
+-- This file intentionally left empty - data seeded via DataInitializer component
+-- Schema is auto-created by Hibernate based on entity classes

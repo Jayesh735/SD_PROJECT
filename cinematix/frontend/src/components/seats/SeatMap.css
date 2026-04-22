@@ -1,0 +1,196 @@
+.seatmap-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 24px 16px;
+  overflow-x: auto;
+}
+
+/* Screen */
+.screen-indicator {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  justify-content: center;
+}
+
+.screen-curve {
+  width: 80%;
+  height: 50px;
+  border-top: 3px solid var(--teal-bright);
+  border-radius: 50% 50% 0 0 / 24px 24px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  position: relative;
+  box-shadow: 0 -8px 30px rgba(0, 212, 200, 0.2), 0 -2px 12px rgba(0, 212, 200, 0.4);
+}
+
+.screen-curve span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--teal-bright);
+  opacity: 0.7;
+}
+
+/* Grid */
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.row-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.row-seats {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex: 1;
+}
+
+/* Individual seat */
+.seat {
+  width: 32px;
+  height: 28px;
+  border-radius: 6px 6px 3px 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.seat-num {
+  font-size: 0.58rem;
+  font-family: var(--font-mono);
+  color: rgba(255,255,255,0.5);
+  pointer-events: none;
+}
+
+/* Seat states */
+.seat-recliner  { background: rgba(168,85,247,0.25); border-color: #7c3aed; }
+.seat-premium   { background: rgba(59,130,246,0.25); border-color: #1d4ed8; }
+.seat-executive { background: rgba(0,212,200,0.18);  border-color: var(--teal-dark); }
+.seat-normal    { background: rgba(51,68,102,0.5);   border-color: #334466; }
+
+.seat-recliner:hover,
+.seat-premium:hover,
+.seat-executive:hover,
+.seat-normal:hover {
+  transform: scale(1.15);
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.seat-recliner:hover  { background: rgba(168,85,247,0.5); border-color: #a855f7; }
+.seat-premium:hover   { background: rgba(59,130,246,0.5);  border-color: #3b82f6; }
+.seat-executive:hover { background: rgba(0,212,200,0.4);   border-color: var(--teal-bright); }
+.seat-normal:hover    { background: rgba(51,68,102,0.8);   border-color: #4a6080; }
+
+.seat-selected {
+  background: linear-gradient(135deg, var(--teal-bright), var(--teal-mid)) !important;
+  border-color: var(--teal-bright) !important;
+  transform: scale(1.12);
+  box-shadow: 0 0 14px rgba(0,212,200,0.5), 0 4px 8px rgba(0,0,0,0.4);
+  z-index: 2;
+}
+.seat-selected .seat-num { color: var(--bg-void); font-weight: 700; }
+
+.seat-locked {
+  background: rgba(245,200,66,0.15);
+  border-color: var(--gold-dim);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.seat-mine {
+  background: rgba(245,200,66,0.3);
+  border-color: var(--gold);
+  animation: pulse-gold 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 6px rgba(245,200,66,0.3); }
+  50%       { box-shadow: 0 0 16px rgba(245,200,66,0.6); }
+}
+
+.seat-booked {
+  background: rgba(30,40,55,0.6);
+  border-color: rgba(255,255,255,0.04);
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+/* Legend */
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  justify-content: center;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 720px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-box {
+  width: 24px;
+  height: 20px;
+  border-radius: 4px 4px 2px 2px;
+  flex-shrink: 0;
+}
+
+.selected-box {
+  background: linear-gradient(135deg, var(--teal-bright), var(--teal-mid));
+}
+
+.booked-box {
+  background: rgba(30,40,55,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+  opacity: 0.4;
+}
+
+.legend-text {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.legend-price {
+  font-family: var(--font-mono);
+  color: var(--teal-bright);
+  font-size: 0.75rem;
+}
